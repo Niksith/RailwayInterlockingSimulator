@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PS06 | Automated Railway Interlocking Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard">
+        <header class="glass-header">
+            <div>
+                <span class="badge">PS06 • AUTOMATA VERIFICATION</span>
+                <h1>Railway Interlocking & Collision Control</h1>
+            </div>
+
+            <!-- Interactive Train Count Prompt -->
+            <div class="train-selector">
+                <label for="trainCountSelect">HOW MANY TRAINS?</label>
+                <div class="selector-group">
+                    <select id="trainCountSelect" onchange="setTrainCount(this.value)">
+                        <option value="2" selected>2 Trains (Q₁ × Q₂)</option>
+                        <option value="3">3 Trains (Q₁ × Q₂ × Q₃)</option>
+                        <option value="4">4 Trains (Q₁ × Q₂ × Q₃ × Q₄)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="product-state-pill">
+                <small id="tupleHeader">ACTIVE PRODUCT STATE (Q₁ × Q₂)</small>
+                <div id="productState">(P1_PLATFORM x P2_PLATFORM)</div>
+            </div>
+        </header>
+
+        <!-- Dynamic SVG Track Schematic -->
+        <section class="track-canvas glass-panel">
+            <svg viewBox="0 0 900 360" id="railwaySvg"></svg>
+        </section>
+
+        <!-- Status Banner -->
+        <div id="statusBanner" class="status-banner SAFE">
+            <span class="pulse-dot"></span>
+            <span id="statusText">Loading Automata State...</span>
+        </div>
+
+        <!-- Dynamic Controls & Product Automaton Transition Log -->
+        <div class="bottom-grid">
+            <div class="glass-panel controls">
+                <h3>Dispatcher Controls</h3>
+                <div id="trainButtons" class="btn-grid"></div>
+
+                <div class="toggle-row">
+                    <label class="switch">
+                        <input type="checkbox" id="interlockToggle" checked onchange="toggleInterlock(this.checked)">
+                        <span class="slider"></span>
+                    </label>
+                    <span>Formal Interlocking Guard (Mutual Exclusion)</span>
+                </div>
+                <button class="btn btn-reset" onclick="resetSim()">Reset Current Automaton</button>
+            </div>
+
+            <div class="glass-panel logs">
+                <h3>Product Automaton Transition Trace</h3>
+                <ul id="logList"></ul>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
