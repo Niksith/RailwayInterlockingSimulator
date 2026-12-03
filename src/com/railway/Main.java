@@ -47,7 +47,7 @@ public class Main {
         server.createContext("/", ex -> {
             String path = ex.getRequestURI().getPath();
             if ("/".equals(path)) path = "/index.html";
-            Path filePath = Paths.get("web" + path);
+            Path filePath = Paths.get("docs" + path);
 
             if (Files.exists(filePath)) {
                 String contentType = path.endsWith(".css") ? "text/css; charset=UTF-8" :
